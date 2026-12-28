@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" role="img" aria-label="Illustrative driving scene: a pedestrian is partly hidden by a parked vehicle">
+<rect width="760" height="235" fill="#f2f8fb"/><path d="M0 166H760V235H0Z" fill="#d9e8ef"/><path d="M0 166H760" stroke="#9ab9c7" stroke-width="2"/><path d="M0 210H760" stroke="#fff" stroke-width="3" stroke-dasharray="35 25"/>
+<path d="M76 159l24-35h92l34 35 14 2v20H64v-20z" fill="#5094b2" stroke="#102c53" stroke-width="3"/><path d="M109 129h70l22 28h-107z" fill="#e6f4f8" stroke="#102c53" stroke-width="2"/><circle cx="99" cy="183" r="11" fill="#102c53"/><circle cx="205" cy="183" r="11" fill="#102c53"/>
+<path d="M120 119L456 55M120 119L456 170" fill="none" stroke="#5094b2" stroke-width="2" stroke-dasharray="7 6" opacity=".8"/>
+<circle cx="480" cy="74" r="11" fill="#102c53"/><path d="M480 87v34m0-26l-15 17m15-17l14 17m-14 9l-13 25m13-25l13 25" fill="none" stroke="#102c53" stroke-width="6" stroke-linecap="round"/>
+<path d="M456 52h48v102h-48z" fill="none" stroke="#5094b2" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M444 150l17-28h79l25 28 15 3v23H433v-23z" fill="#afcbd8" stroke="#102c53" stroke-width="3"/><circle cx="463" cy="177" r="10" fill="#102c53"/><circle cx="553" cy="177" r="10" fill="#102c53"/>
+<text x="75" y="31" font-family="Manrope,Arial,sans-serif" font-size="17" fill="#102c53">vehicle camera</text><text x="355" y="30" font-family="Manrope,Arial,sans-serif" font-size="17" fill="#102c53">partly occluded pedestrian</text><text x="600" y="154" font-family="Manrope,Arial,sans-serif" font-size="15" fill="#46647d">parked car</text>
+</svg>

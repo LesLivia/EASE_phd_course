@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 150" role="img" aria-label="Observe, decide, act, then observe the result">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#5094b2"/></marker></defs>
+<g font-family="Manrope,Arial,sans-serif" font-size="24" fill="#102c53" text-anchor="middle"><rect x="15" y="18" width="185" height="58" fill="#e8f3f7"/><text x="107" y="55">Observe</text><rect x="287" y="18" width="185" height="58" fill="#e8f3f7"/><text x="379" y="55">Choose</text><rect x="559" y="18" width="185" height="58" fill="#d6eaf2"/><text x="651" y="55">Act</text></g>
+<g fill="none" stroke="#5094b2" stroke-width="3" marker-end="url(#arrow)"><path d="M204 47h70"/><path d="M476 47h70"/><path d="M650 80v38H107V83"/></g><text x="380" y="140" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="18" fill="#46647d">observe the effects</text></svg>
