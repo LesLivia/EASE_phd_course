@@ -338,10 +338,344 @@ number: "03"
 
 <!-- 6 min. This diagram instantiates selected concepts of Barrera et al.; the boxes and labeled connections communicate the relationships rather than reproducing every metamodel association or exact iStar syntax. A dataset derived from a source is used for classification; the task produces a classification indicator that assesses the classification goal. NoiseRobustness is one MLQualityAspect. Recall is a classification indicator; state the positive class and evaluation population before interpreting it. The diagram does not localize pedestrians and does not establish a system safety requirement. The research paper's cases are gas turbines and COVID-19; this driving example is invented for teaching. -->
 
+
+---
+layout: section
+number: "04"
 ---
 
-# References
+# Scenario-based specifications
+
+---
+
+# Scenic: describe a space of possible scenes
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:35px">
+<div style="border-top:3px solid #5094b2;padding-top:12px"><h2>Environment</h2><p>Objects, positions and relations</p></div>
+<div style="border-top:3px solid #5094b2;padding-top:12px"><h2>Variation</h2><p>Distributions over possible configurations</p></div>
+<div style="border-top:3px solid #5094b2;padding-top:12px"><h2>Constraints</h2><p>Conditions that sampled scenes must satisfy</p></div>
+</div>
+<div class="claim">A scenario specifies a distribution over scenes, not a system obligation.</div>
+<Cite keys="fremont2019scenic,fremont2023scenic" />
+
+<!-- 5 min. Relate Scenic to the scenario row in the overview. A scene is one configuration. A scenario describes a distribution over configurations and, in dynamic settings, behaviors over time. Scenic's require filters the generated environment; it is not by itself a requirement that the vehicle must satisfy. -->
+
+---
+
+# Scenic: origins and evolution
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:45px">
+<div style="border-top:3px solid #5094b2;padding-top:16px"><h2>2019</h2><p>Fremont and colleagues introduce Scenic for scenario specification and scene generation.</p></div>
+<div style="border-top:3px solid #5094b2;padding-top:16px"><h2>2023</h2><p>An extended journal paper develops scenario modeling for autonomous cyber-physical systems.</p></div>
+</div>
+
+[//]: # (<p><small>The maintained language and tool have evolved since these papers.</small></p>)
+<Cite keys="fremont2019scenic,fremont2023scenic" />
+
+<!-- 4 min. The original paper is PLDI 2019; the journal article appeared online in 2022 and in volume 112 in 2023. Cite the published journal year. Scenic is a research language and implementation, not a claim that scenario generation alone proves safety. -->
+
+---
+
+# Scenic language: objects, distributions, constraints
+
+<div class="terms-table">
+
+| Construct | Role | Example |
+|---|---|---|
+| `new Object` | Create an object in a scene | Vehicle or pedestrian proxy |
+| `at` | Set a position | A point in a coordinate system |
+| `Range(a, b)` | Sample a value uniformly in an interval | Variable pedestrian position |
+| `require` | Constrain which scenes are accepted | Minimum center-to-center distance |
+
+</div>
+<p><small>These are modeling constructs; their distributions and constraints come from the scenario author.</small></p>
+<Cite keys="fremont2023scenic" />
+
+<!-- 5 min. Scenic 3 syntax uses new and Range; see the official syntax reference. Range is a uniform distribution. Scenic has built-in constraints in addition to those explicitly written; defaults and world models matter. Do not equate random with representative. -->
+
+---
+
+# Worked Scenic example: a pedestrian near the vehicle
+
+```text
+ego = new Object at (0, 0)
+pedestrian = new Object at (Range(10, 20), Range(-2, 2))
+require (distance from ego to pedestrian) >= 12
+```
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:15px">
+<div><h2>Read the model</h2><p>Sample a position, then retain scenes meeting the distance constraint.</p></div>
+<div><h2>Interpret carefully</h2><p>The objects are geometric proxies; no road or motion is modeled.</p></div>
+</div>
+
+[//]: # (<p><small>Illustrative Scenic 3-style fragment; distances and ranges are teaching choices.</small></p>)
+<Cite keys="fremont2023scenic" />
+
+<!-- 7 min. Explain each line. An Object here is only a generic proxy; no semantic pedestrian detector, mesh, road, camera, or dynamic behavior is specified. Coordinates are abstract units. The distance operator is between object reference positions, not necessarily their surfaces. Rejection samples a conditional distribution; accepted scenes do not represent traffic without empirical justification. This fragment follows the published syntax but has not been run as part of slide generation. -->
+
+---
+
+# From scenario to evidence
+
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;margin:38px 0 24px">
+<div style="background:#e8f3f7;padding:18px 6px"><b>Scenario</b><br/><small>model conditions</small></div>
+<div style="background:#e8f3f7;padding:18px 6px"><b>Scenes</b><br/><small>sample instances</small></div>
+<div style="background:#e8f3f7;padding:18px 6px"><b>Execution</b><br/><small>simulate or test</small></div>
+<div style="background:#e8f3f7;padding:18px 6px"><b>Assessment</b><br/><small>apply an oracle</small></div>
+</div>
+<p><strong>Example question:</strong> Does the vehicle respond as required for these sampled cases?</p>
+
+[//]: # (<p><small>The requirement and its oracle must be specified separately.</small></p>)
+<Cite keys="fremont2019scenic,fremont2023scenic" />
+
+<!-- 5 min. This is a conceptual workflow: Scenic does not execute the vehicle or create a safety oracle by itself. A simulator and system under test are external. Sampling is conditional on the authored model, and a few passing cases cannot prove safety. -->
+
+---
+
+# What Scenic can—and cannot—establish
+
+<div class="cols"><div>
+
+## Supports
+
+- Explicit environmental assumptions
+- Controlled scene variation
+- Repeatable scenario descriptions
+
+</div><div>
+
+## Still requires
+
+- Justification of distributions and coverage
+- A simulator or system under test
+- An independent requirement and oracle
+
+</div></div>
+<p><small>Open-source implementation: <a href="https://github.com/Scenic-Foundation/Scenic">https://github.com/Scenic-Foundation/Scenic</a></small></p>
+<Cite keys="fremont2023scenic" />
+
+<!-- 4 min. A fixed seed and pinned environment can aid reproducibility; reproducibility is not realism. The implementation and dependencies must be pinned for the course; do not rely on a remote service at presentation time. -->
+
+---
+layout: section
+number: "05"
+---
+
+# Structured requirements
+
+---
+
+# FRET: make temporal intent explicit
+
+<div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:center;text-align:center;margin:48px 0 35px">
+<div style="background:#e8f3f7;padding:18px 8px"><b>FRETish</b><br/><small>structured requirement</small></div><div>→</div>
+<div style="background:#e8f3f7;padding:18px 8px"><b>Meaning</b><br/><small>explanations and traces</small></div><div>→</div>
+<div style="background:#d6eaf2;padding:18px 8px"><b>Formalization</b><br/><small>temporal logic</small></div>
+</div>
+<div class="claim">Precision helps review a requirement; it does not prove that the system meets it.</div>
+<Cite keys="giannakopoulou2020fret" />
+
+<!-- 5 min. NASA's FRET provides restricted natural-language entry, explanations and generated temporal-logic formalizations. It helps review intended semantics and connects to other analysis tools; separate evidence is needed to show that a system satisfies the requirement. -->
+
+---
+
+# FRET: origins and probabilistic extension
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:42px">
+<div style="border-top:3px solid #5094b2;padding-top:16px"><h2>2020</h2><p>Giannakopoulou and colleagues present NASA's open-source FRET tool and FRETish.</p></div>
+<div style="border-top:3px solid #5094b2;padding-top:16px"><h2>2027</h2><p>Mavridou and colleagues describe probabilistic requirements and automated formalization.</p></div>
+</div>
+
+[//]: # (<p><small>The extension adds a probability field; it does not infer a justified bound from data.</small></p>)
+<Cite keys="giannakopoulou2020fret,mavridou2027fret" />
+
+<!-- 4 min. The FRET paper describes the first open-source release in 2020. The journal volume for the probabilistic formalization paper is 2027, with DOI dated 2026. Its formalization relates probabilistic timing-response properties to PCTL*. -->
+
+---
+
+# FRETish: fields in a requirement
+
+<div class="terms-table">
+
+| Field | Question | Example |
+|---|---|---|
+| Scope | During which mode? | `in driving_mode` |
+| Condition | When is it triggered? | `when hazardDetected` |
+| Component | Which part must respond? | `brakingController` |
+| Timing | When must the response hold? | `within 3 time steps` |
+| Response | What must be true? | `satisfy brakeRequested` |
+
+</div>
+<p><small>`component`, `shall` and `response` are mandatory in the base structure.</small></p>
+<Cite keys="giannakopoulou2020fret,mavridou2027fret" />
+
+<!-- 5 min. FRETish has up to six base fields including the mandatory shall keyword. Scope, condition and timing can be omitted with defined defaults; explain that defaults must be reviewed. The probabilistic extension adds a separate probability field. Variable declarations and system mapping remain necessary. -->
+
+---
+
+# Worked FRET example: request braking
+
+```text
+in driving_mode
+when hazardDetected
+the brakingController shall
+within 3 time steps
+satisfy brakeRequested
+```
+
+<p><strong>Interpretation:</strong> in the relevant mode, a trigger creates a bounded response obligation.</p>
+
+[//]: # (<p><small>Illustrative FRETish-style requirement; “3 time steps” is a teaching choice, not a safety threshold.</small></p>)
+<Cite keys="giannakopoulou2020fret" />
+
+<!-- 6 min. Discuss the mode boundary, the transition-based meaning of when, the discrete time base and what brakeRequested represents. FRET should be used to review the generated natural-language explanation and timing diagram. The example is a pedagogical sketch based on the documented grammar and has not been parsed in FRET during this task. A brake request is not the same as a physical stop. -->
+
+---
+
+# Probabilistic requirements: what is bounded?
+
+```text
+in driving_mode whenever hazardDetected
+brakingController shall with probability >= 0.99
+within 3 time steps satisfy brakeRequested
+```
+
+<div class="claim">The probability applies to the timing and response under a defined model.</div>
+
+[//]: # (<p><small>Illustrative bound only. State the population, probability model, time base and evidence.</small></p>)
+<Cite keys="mavridou2027fret" />
+
+<!-- 6 min. The paper positions probability before timing so the bound applies to the timing-response portion when scope and condition are present. This sketch is analogous to the paper's [in, holding, bound, within] examples; it was not run through FRET. A numeric target is not an empirically measured performance or a universal acceptable safety level. A probability statement needs a probability model and its own assurance. -->
+
+---
+
+# Review the meaning before verification
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-top:28px">
+<div><h2>FRET helps expose</h2><p>Scope and trigger</p><p>Timing and response</p><p>Formal interpretation</p></div>
+<div><h2>Review still asks</h2><p>Is the requirement the right one?</p><p>Are variables observable?</p><p>Does evidence support the obligation?</p></div>
+</div>
+<p><small>Open-source tool: <a href="https://github.com/NASA-SW-VnV/fret">https://github.com/NASA-SW-VnV/fret</a></small></p>
+<Cite keys="giannakopoulou2020fret,mavridou2027fret" />
+
+<!-- 4 min. An unambiguous formalization of an inappropriate requirement remains inappropriate. FRET can support formalization, explanation and analysis, but verification against a system and validation with stakeholders are separate activities. Do not claim that the worked sketch has been accepted or checked by a tool. -->
+
+---
+layout: section
+number: "06"
+---
+
+# Normative requirements
+
+---
+
+# SLEEC: specify norms in context
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-top:36px">
+<div><h2>Home assistant</h2><p>A person asks the robot to open the curtains.</p><p>Privacy, autonomy and urgency may all matter.</p></div>
+<div><h2>Normative rule</h2><p>State when an obligation applies, its required response and relevant exceptions.</p></div>
+</div>
+<div class="claim">A high-level principle needs contextual interpretation before it becomes a rule.</div>
+<Cite keys="yaman2025sleec" />
+
+<!-- 5 min. SLEEC stands for social, legal, ethical, empathetic and cultural. Use the home assistant as an illustrative domain inspired by, but not copied as an empirical result from, the assistive-care cases in the paper. Do not claim a generic privacy rule applies universally. -->
+
+---
+
+# SLEEC: research and tool evolution
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:42px">
+<div style="border-top:3px solid #5094b2;padding-top:16px"><h2>2023–2025</h2><p>Getir Yaman and colleagues develop a language and formal framework for SLEEC rules.</p></div>
+<div style="border-top:3px solid #5094b2;padding-top:16px"><h2>2025</h2><p>Kolyakov and colleagues present LEGOS-SLEEC for writing and analyzing normative rules.</p></div>
+</div>
+<p><small>The framework paper reports applications to a firefighter drone and an assistive-care robot.</small></p>
+<Cite keys="yaman2025sleec,kolyakov2025legos" />
+
+<!-- 4 min. The framework's preprint appeared in 2023 and journal paper in 2025. LEGOS-SLEEC is a separate tool contribution with a preliminary study; do not attribute its evaluation directly to the framework paper. The papers do not show general ethical compliance in arbitrary homes. -->
+
+---
+
+# SLEEC language: trigger, response, defeater
+
+<div class="terms-table">
+
+| Construct | Role | Home example |
+|---|---|---|
+| `when` | Event triggers a rule | Curtain request |
+| `and` | Condition on a measure | Person is present |
+| `then` | Required or prohibited response | Open curtains |
+| `within` | Time budget for a response | Within a chosen interval |
+| `unless` / `otherwise` | Defeater / timeout alternative | Privacy condition / failure to respond |
+
+</div>
+<Cite keys="yaman2025sleec" />
+
+<!-- 5 min. Events happen; measures carry values used in conditions. The paper distinguishes unless defeaters from otherwise, which specifies the alternative response after a response timeout. A defeater can disable a response or introduce an alternative. -->
+
+---
+
+# Worked SLEEC example: privacy and autonomy
+
+```text
+rule_start
+  R1 when CurtainRequested
+     then OpenCurtains within 5 seconds
+     unless personUndressed then AskBeforeOpening
+rule_end
+```
+
+<p><strong>Read:</strong> a request triggers opening, unless the privacy condition selects another response.</p>
+
+[//]: # (<p><small>Illustrative SLEEC-style rule; the time budget and policy are teaching choices.</small></p>)
+<Cite keys="yaman2025sleec" />
+
+<!-- 6 min. This example follows the rule structure and defeater syntax described in the paper but has not been parsed in the SLEEC tool in this task. Event and measure names must be declared in a complete SLEEC specification. Ask whether an undressed condition can be observed appropriately and whether a different privacy policy should apply. The model expresses the chosen rule; it does not decide the normative policy. -->
+
+---
+
+# A second rule can create a conflict
+
+```text
+R1 when CurtainRequested
+   then OpenCurtains within 5 seconds
+R2 when CurtainRequested
+   then not OpenCurtains within 5 seconds
+```
+
+<div class="claim">Same trigger, incompatible responses within the same interval.</div>
+
+[//]: # (<p><small>Illustrative rules without defeaters; analyze their combined semantics and assumptions.</small></p>)
+<Cite keys="yaman2025sleec,kolyakov2025legos" />
+
+<!-- 5 min. This intentionally conflicting pair is a teaching example, not an outcome reported by the cited work. Timing semantics and event observability matter. Conflict analysis reveals a problem in the specified rules; stakeholders must resolve which rule or context should change. LEGOS-SLEEC analyzes rule well-formedness and helps diagnose issues. -->
+
+---
+
+# From normative rules to assurance
+
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;text-align:center;margin:38px 0 24px">
+<div style="background:#e8f3f7;padding:18px 6px"><b>Elaborate</b><br/><small>stakeholder needs</small></div>
+<div style="background:#e8f3f7;padding:18px 6px"><b>Specify</b><br/><small>rules and exceptions</small></div>
+<div style="background:#e8f3f7;padding:18px 6px"><b>Analyze</b><br/><small>conflicts and gaps</small></div>
+<div style="background:#e8f3f7;padding:18px 6px"><b>Verify</b><br/><small>agent against rules</small></div>
+</div>
+<p><small>Tool: <a href="https://github.com/NickF0211/LEGOS-SLEEC">https://github.com/NickF0211/LEGOS-SLEEC</a></small></p>
+<Cite keys="yaman2025sleec,kolyakov2025legos" />
+
+<!-- 5 min. Distinguish rules being internally well formed, rules expressing stakeholder values, and an implementation complying with them. The 2025 tool paper reports preliminary evaluation involving four interdisciplinary stakeholders; avoid overgeneralizing. Verification depends on the system model and assumptions; the tool cannot determine morality or replace participatory elicitation. -->
+
+---
+
+# References 1/2
 
 <div class="compact-refs">
-<References keys="martinezfernandez2022survey,kaestner2024mlip,kaestner2020teaching,habiba2024maturity,sculley2015debt,li2025agents,yao2023react,dalpiaz2016istar,barrera2024istarml,yu1995istar,fremont2023scenic,mavridou2027fret,yaman2025sleec" compact />
+<References keys="martinezfernandez2022survey,kaestner2024mlip,kaestner2020teaching,habiba2024maturity,sculley2015debt,li2025agents,yao2023react,dalpiaz2016istar,barrera2024istarml,yu1995istar,fremont2023scenic,mavridou2027fret,yaman2025sleec,fremont2019scenic" compact />
+</div>
+
+---
+
+# References 2/2
+
+<div class="compact-refs">
+<References keys="giannakopoulou2020fret,kolyakov2025legos" compact />
 </div>
