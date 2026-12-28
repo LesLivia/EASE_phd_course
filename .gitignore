@@ -1,0 +1,34 @@
+# IDE metadata
+.idea/
+.vscode/
+*.iml
+
+# Python environments, bytecode, caches, and test artifacts
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Downloaded reading material (bibliographic metadata remains tracked)
+papers/
+reading_material/
+downloads/
+*.pdf
+*.epub
+
+# Temporary rendering and presentation intermediates
+.render/
+rendered/
+tmp/
+temp/
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.log
+~$*.pptx
+*.bak
