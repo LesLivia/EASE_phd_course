@@ -1,0 +1,31 @@
+{
+  "name": "ease-phd-course-slides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build",
+    "validate": "node scripts/validate-slides.mjs",
+    "validate:all": "node scripts/validate-course.mjs",
+    "screenshots": "node scripts/render-check.mjs",
+    "export:html": "node scripts/export-course.mjs html",
+    "export:pdf": "node scripts/export-course.mjs pdf",
+    "export:pptx": "node scripts/export-course.mjs pptx",
+    "export:pptx-editable": "node scripts/export-course.mjs pptx-editable",
+    "security": "npm audit --omit=optional"
+  },
+  "devDependencies": {
+    "@citation-js/core": "0.7.21",
+    "@citation-js/plugin-bibtex": "0.7.21",
+    "@fontsource/manrope": "5.2.8",
+    "@slidev/cli": "53.5.2",
+    "pdfjs-dist": "5.4.624",
+    "playwright": "1.58.2",
+    "playwright-chromium": "1.58.2",
+    "sharp": "0.35.6"
+  },
+  "overrides": {
+    "dompurify": "3.5.2",
+    "image-size": "2.4.0"
+  }
+}
