@@ -1,0 +1,8 @@
+.slidev-layout .compact-refs .references { line-height: 1.3; }
+.slidev-layout .compact-refs .references li { font-size: 13px; line-height: 1.3; margin-bottom: 7px; }
+
+.slidev-layout .artifact-table table { font-size: 15px; }
+.slidev-layout .artifact-table th, .slidev-layout .artifact-table td { padding: 5px 8px; }
+
+.slidev-layout .terms-table table { font-size: 15px; }
+.slidev-layout .terms-table th, .slidev-layout .terms-table td { padding: 5px 8px; }

@@ -2,11 +2,11 @@
 
 ## Presentation status
 
-`slides.md` contains three course-opening slides, eight foundations slides, and one generated bibliography slide. The foundations are designed for approximately 35–40 minutes including discussion. The requirements engineering lecture and practical session remain undeveloped.
+`slides.md` contains three course-opening slides, three section dividers, eight foundations slides, three RE landscape slides, seven goal-oriented RE and i* slides, and one generated bibliography slide. The foundations are designed for approximately 38–43 minutes including discussion. The remaining requirements techniques and practical session remain undeveloped.
 
 Preview with `npm run dev -- slides/day_1/slides.md`. HTML and PDF exports in `export/` are generated and ignored by Git. PowerPoint exports are no longer maintained. The template is never edited in place.
 
-Validation: all 12 browser slides were rendered at 1600 × 900 and inspected, with no detected resource errors or overflow. The previous PDF was visually inspected; the updated PDF contains 12 slides. All seven cited keys resolve against the bibliography. The standalone HTML was regenerated.
+Validation: all 25 slides were rendered at 1600 × 900, inspected individually or in a contact sheet, and checked with no detected resource errors or overflow. All thirteen cited keys resolve against `references.bib`. The 25-page PDF was rendered and visually inspected separately; standalone HTML was generated locally. PowerPoint exports are no longer maintained.
 
 Lecturer profiles and portrait sources, checked 28 December 2026: [Livia Lestingi](https://leslivia.github.io/) and [Luciano Baresi](https://baresi.faculty.polimi.it/). The portraits are reused from their personal academic websites for identification in this course; no open licence or broader redistribution permission is asserted.
 
@@ -27,13 +27,19 @@ Lecturer profiles and portrait sources, checked 28 December 2026: [Livia Lesting
 
 The waterfall is an analytical device, not a prescribed process. Established techniques remain applicable, and incomplete specifications, uncertainty, and environmental change also occur in conventional systems. The examples describe an illustrative pedestrian-detection pipeline and an illustrative home assistant robot, not deployed systems or measured results.
 
+## Section 2 — Requirements engineering landscape and i*
+
+The landscape uses three slides (approximately 15–20 min). It introduces stakeholder intent, context, evidence, and the 2024 mapping study. The seven i* slides (approximately 35–40 min) cover goal analysis, the history and core notation of i*, links, a worked goal model, the ML extension and a worked ML example. Driving examples are illustrative, not the paper's empirical cases.
+
+The iStar 2.0 guide is a community language guide rather than a peer-reviewed research paper. The Barrera et al. paper presents an Ecore metamodel and two application case studies; it does not establish safety or generalize its evaluation to driving. The worked i* example uses selected iStar 2.0 notation. The ML example is an explanatory instantiation of selected metamodel concepts and does not claim to reproduce the full graphical syntax. The iStar 2.0 element shapes and alternative refinements follow the language guide. The base piStar editor is available from [its source repository](https://github.com/jhcp/piStar); direct support for the paper's ML extension was not established. No remote tool is needed to present the slides.
+
 ### Scientific basis and source access
 
 The slide references are generated from `references.bib`. The cited survey by Martínez-Fernández et al., ReAct, Li's agent survey, and Sculley et al. were inspected in accessible full-text versions. Kästner's book is an open, evolving teaching resource. Habiba et al. (2024) was inspected in its open arXiv full text; the publisher page and TUM PDF could not be opened directly during this pass. Kästner and Kang's teaching paper was inspected in its open full text and informed the overall systems perspective, although it is not directly cited on a slide.
 
 The requested Habiba and Wagner retrospective (DOI `10.1007/s00766-026-00483-8`) could not be opened directly during this pass. Indexed excerpts were discoverable, but the article is not used as evidence for a slide claim. The annotated bibliography is a discovery index, not primary evidence. No inaccessible source was reconstructed or included as an asserted finding.
 
-Slidev syntax and export behavior were checked against the [official documentation](https://sli.dev/guide/syntax). The driving and home-robot scenarios are pedagogical illustrations, not empirical results from the cited papers.
+Slidev syntax and export behavior were checked against the [official documentation](https://sli.dev/guide/syntax). Yu (1995), the iStar 2.0 guide, Barrera et al. (2024), Fremont et al. (2023), Mavridou et al. (2027), and Getir Yaman et al. (2025) were inspected in full-text sources. The driving and home-robot scenarios are pedagogical illustrations, not empirical results from the cited papers.
 
 ## Remaining Day 1 material
 
