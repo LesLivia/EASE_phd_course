@@ -8,6 +8,7 @@ papers/
 reading_material/
 downloads/
 *.pdf
+!slides/day_*/day-*-slides.pdf
 *.epub
 
 # Temporary rendering and presentation intermediates

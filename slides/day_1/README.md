@@ -4,7 +4,7 @@
 
 `slides.md` contains three course-opening slides, six section dividers, eight foundations slides, three RE landscape slides, seven goal-oriented RE and i* slides, eighteen Scenic, FRET and SLEEC slides, and two generated bibliography slides. The foundations are designed for approximately 38–43 minutes including discussion. The remaining requirements techniques and practical session remain undeveloped.
 
-Preview with `npm run dev -- slides/day_1/slides.md`. HTML and PDF exports in `export/` are generated and ignored by Git. PowerPoint exports are no longer maintained. The template is never edited in place.
+Preview with `npm run dev -- slides/day_1/slides.md`. Generated exports in `export/` are ignored by Git. The PDF export also refreshes the Git-visible [day-1-slides.pdf](day-1-slides.pdf) snapshot. PowerPoint exports are no longer maintained. The template is never edited in place.
 
 Validation: all 47 slides were rendered at 1600 × 900, inspected individually or in a contact sheet, and checked with no detected resource errors or overflow. All sixteen cited keys resolve against `references.bib`. The 47-page PDF was rendered and visually inspected separately; standalone HTML was generated locally. PowerPoint exports are no longer maintained.
 
