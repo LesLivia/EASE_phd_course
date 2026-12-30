@@ -18,6 +18,7 @@ tmp/
 temp/
 .slidev/
 node_modules/
+.toolchain/
 dist/
 slides/**/export/
 slides/**/slides-export.*
