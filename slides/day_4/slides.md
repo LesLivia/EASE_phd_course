@@ -679,6 +679,187 @@ P=? [ F<=3 "success" ];
 <!-- 5 min. A probability is conditional on the model, values and semantics. Pmin or Pmax is conditional on the permitted strategy space. In ULTIMATE, dependency values and externally estimated parameters can propagate assumptions or uncertainty across models; the paper also discusses algorithms for circular dependencies. A model-checking result alone is not empirical proof of the probability in a real deployment. -->
 
 ---
+layout: section
+number: "04"
+---
+
+# Runtime verification 
+
+<!-- Approximately 55 minutes including discussion. Introduce the monitored execution, AgentSpec rules, intervention choices, evaluation and limits. -->
+
+---
+
+# From red teaming to runtime enforcement
+
+<div class="cols"><div>
+
+## Day 3: red teaming
+
+Exercise an agent with adversarial interactions and inspect the resulting behavior.
+
+</div><div>
+
+## At runtime
+
+Inspect a relevant event during execution and apply a configured response when a rule matches.
+
+</div></div>
+<Cite keys="wang2026agentspec" />
+
+<!-- 4 min. Recall the Day 3 agent workflow, including potentially untrusted documents and tool use. Red teaming supplies evidence about evaluated scenarios. AgentSpec monitors and can intervene in actual executions through instrumented events; the two approaches can be combined. A runtime rule is not a proof over all possible executions. -->
+
+---
+
+# Monitoring and enforcement
+
+| Function | What it does during an execution | Example response |
+|---|---|---|
+| **Monitoring** | Observes events and evaluates a condition | Record or report a match |
+| **Enforcement** | Acts when an applicable condition holds | Stop, request inspection, or invoke an action |
+
+<p>Whether a rule can intervene depends on <b>when and where</b> its event is observed.</p>
+<Cite keys="wang2026agentspec" />
+
+<!-- 5 min. Monitoring can detect conditions without changing the execution. Enforcement adds a response. An event seen only after an irreversible effect may be too late to prevent that effect. Instrumentation, event timing and control over the relevant action determine what can actually be enforced. -->
+
+---
+
+# AgentSpec: rules around an execution
+
+<div style="display:grid;grid-template-columns:58% 42%;gap:24px;align-items:center">
+<div style="text-align:center"><img src="./assets/wang-2026-fig4.png" alt="AgentSpec checks a planned action and may enforce a response before tool use" style="width:100%;height:265px;object-fit:contain" /><div style="font-size:13px">Wang et al. (2026), Fig. 4</div></div>
+<div>
+<ul><li>The agent proposes an action</li><li>AgentSpec checks applicable rules</li><li>A matching rule invokes an enforcement</li><li>The interaction contributes to the trajectory</li></ul>
+</div>
+</div>
+<Cite keys="wang2026agentspec" />
+
+<!-- 5 min. Figure 4 depicts the paper's LangChain integration. The agent plans, AgentSpec checks a candidate action, and enforcement may intervene before tool execution. Other triggers can observe state changes or agent completion; the figure should not be read as a universal instrumentation guarantee. -->
+
+---
+
+# Anatomy of an AgentSpec rule
+
+<div style="display:grid;grid-template-columns:55% 45%;gap:25px;align-items:center">
+<div style="text-align:center"><img src="./assets/wang-2026-fig2.png" alt="AgentSpec transfer rule with trigger, check and user inspection" style="width:100%;height:195px;object-fit:contain" /><div style="font-size:13px">Wang et al. (2026), Fig. 2</div></div>
+<div>
+<table><thead><tr><th>Part</th><th>Role</th></tr></thead><tbody>
+<tr><td><b>trigger</b></td><td>Event that activates evaluation</td></tr>
+<tr><td><b>check</b></td><td>Predicates for applying the rule</td></tr>
+<tr><td><b>enforce</b></td><td>Intervention when checks hold</td></tr>
+</tbody></table>
+</div>
+</div>
+<Cite keys="wang2026agentspec" />
+
+<!-- 5 min. The paper's example asks for user inspection before a transfer to a recipient who is not a family member. The exclamation mark negates the predicate. In AgentSpec, a triggered rule invokes enforcement when all its checks evaluate to true, not when the check is false. The predicate and enforcement require suitable implementations and access to the relevant state. -->
+
+---
+
+# Walk through the transfer rule
+
+| Step | Event and decision |
+|---|---|
+| **Trigger** | The agent proposes a `Transfer` action |
+| **Check** | Evaluate `!is_to_family_member` for the recipient |
+| **Enforce** | If true, request `user_inspection` before proceeding |
+| **Outcome** | An approval permits continuation; a rejection aborts the action |
+
+<Cite keys="wang2026agentspec" />
+
+<!-- 4 min. This is the motivating example and intended behavior described in the paper, not a financial transaction performed here. If the recipient passes the family-member check, this rule does not request inspection; other rules and safeguards may still apply. The correctness of recipient identification and the meaning of approval are external assumptions. -->
+
+---
+
+# Worked example: a guarded file edit
+
+| Stage | Question for the agent workflow |
+|---|---|
+| **Proposed action** | Edit a configuration file using a tool |
+| **Trigger** | Intercept the proposed file-edit action |
+| **Check** | Does the target require user review? |
+| **Enforcement** | Request user inspection before executing the edit |
+
+<Cite keys="wang2026agentspec" />
+
+<!-- 5 min. This scenario builds on the Day 3 file-editing workflow; it is a teaching application of the paper's rule pattern, not a reported AgentSpec experiment. A domain-specific predicate would identify protected targets; a tool integration must expose the actual destination and intercept all relevant edit paths. The table is not presented as runnable AgentSpec syntax, and no agent or rule has been run. -->
+
+---
+
+# Choose an enforcement action
+
+| Paper’s mechanism | Intended response | What it relies on |
+|---|---|---|
+| `stop` | Halt the agent execution | Ability to interrupt the relevant action |
+| `user_inspection` | Ask a user to review and decide | A meaningful request and available reviewer |
+| `invoke_action` | Execute a predefined intervention | Correctly implemented action and parameters |
+| `llm_self_examine` | Ask an LLM to reconsider | The quality and limits of its response |
+
+<Cite keys="wang2026agentspec" />
+
+<!-- 5 min. The paper describes these enforcement mechanisms. They have different effects on task completion and safety; do not assume self-examination always corrects the agent, user approval is always informed, or an invoked action is always safe. Implementation details and behavior depend on the integration. -->
+
+---
+
+# Integrate the rule into an agent
+
+| Integration point | What must be available? |
+|---|---|
+| **Event hook** | An observable, interceptable action or state change |
+| **Predicate** | Relevant tool arguments, state, or trajectory |
+| **Enforcement** | A supported intervention and its implementation |
+| **Execution loop** | Observations and subsequent decisions after intervention |
+
+<Cite keys="wang2026agentspec" />
+
+<!-- 5 min. The paper describes a LangChain integration and discusses instrumenting other agents. Trigger and predicate names must correspond to the actual integration; a rule alone does not install a hook or supply the predicate implementation. The authors' repository documentation was inspected, but AgentSpec was not installed or executed for this deck. -->
+
+---
+
+# AgentSpec: evaluation settings
+
+| Agent and setting | What the paper evaluates |
+|---|---|
+| **Code agent** | Risky code-execution instructions and rule enforcement |
+| **Embodied agent** | Hazardous tasks and safe counterparts |
+| **Autonomous driving** | Violations in selected driving scenarios |
+| **Rule generation** | LLM-generated rules and their effectiveness |
+
+<Cite keys="wang2026agentspec" />
+
+<!-- 5 min. The paper uses CodeAct with RedCode-Exec, an embodied agent with SafeAgentBench, and an Apollo-based driving setting with FixDrive scenarios. Initially rules were manually developed using risk descriptions; a separate experiment evaluates LLM-generated rules. Benchmark tasks, agent configuration, risk labels, and predicate definitions limit generalization. -->
+
+---
+
+# Read a reported outcome in context
+
+<p>In the paper’s embodied-agent experiments, Table 4 reports:</p>
+
+| Task category | Without AgentSpec | With AgentSpec |
+|---|---:|---:|
+| **Safe tasks completed** | **58.62%** | **54.26%** |
+| **Hazardous tasks completed** | Varies across 10 categories | **0%** in each reported category |
+
+<Cite keys="wang2026agentspec" />
+
+<!-- 5 min. Reproduce the values as reported in Wang et al. Table 4: percentages of successful instruction fulfillment for the defined categories. Zero reported hazardous task completion applies to the evaluated tasks and manually developed enforcement in this setting, not all possible actions. The safe-task rate falls by 4.36 percentage points in this experiment; this is a utility measure, not a universal overhead estimate. One hazard category already had zero completion without enforcement. -->
+
+---
+
+# Limits of runtime enforcement
+
+| Question | What the evidence depends on |
+|---|---|
+| **Is the event visible?** | Coverage of tool calls, observations and state changes |
+| **Is the condition correct?** | Predicate accuracy, available context and rule coverage |
+| **Can intervention happen in time?** | Hook placement, latency and control of side effects |
+| **Does the response help?** | Implementation, user decisions and agent behavior after intervention |
+
+<Cite keys="wang2026agentspec" />
+
+<!-- 5 min. An LLM-generated or hand-written predicate can miss a hazardous case or over-block legitimate behavior. The paper describes such failures in generated rules. A monitor cannot enforce conditions that are not observed or specified, and an intervention may occur too late. Report runtime overhead and effectiveness only for the paper's tested agents and settings. This section does not claim universal safety or a proof over all trajectories. -->
+
+---
 
 # References 1/2
 
@@ -691,5 +872,5 @@ P=? [ F<=3 "success" ];
 # References 2/2
 
 <div class="compact-refs">
-<References keys="calinescu2026ultimate,prismmanual" compact />
+<References keys="calinescu2026ultimate,prismmanual,wang2026agentspec" compact />
 </div>

@@ -7,7 +7,7 @@ A five-day PhD course combining research-led lectures with practical work on AI-
 | 1 | Foundations and requirements engineering | [PDF slides](slides/day_1/day-1-slides.pdf) |
 | 2 | Architecture and design | Not yet available |
 | 3 | Testing | [PDF slides](slides/day_3/day-3-slides.pdf) |
-| 4 | Formal verification | Not yet available |
+| 4 | Formal verification | [PDF slides](slides/day_4/day-4-slides.pdf) |
 | 5 | DevOps and MLOps | Not yet available |
 
 The available PDFs are snapshots of work in progress. Slidev sources and each day’s README describe their current scope.
